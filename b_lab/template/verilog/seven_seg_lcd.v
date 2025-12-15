@@ -1,0 +1,26 @@
+module seven_seg_lcd (
+    input  wire        clk_i,
+    input  wire        rst_ni,
+    input  wire        en_i,
+    input  wire        we_i,
+    input  wire [31:0] waddr_i,
+    input  wire [31:0] wdata_i,
+    output wire [31:0] disp_o
+);
+
+parameter BASE_ADDR = 32'h60000000;
+parameter RESET_DATA = 32'h00000000;
+
+reg [31:0] lcd_content_r;
+
+always @(posedge clk_i) begin
+    if (!rst_ni) begin
+        lcd_content_r <= RESET_DATA;
+    end else if (waddr_i == BASE_ADDR && en_i && we_i) begin
+        lcd_content_r <= wdata_i;
+    end
+end
+
+assign disp_o = lcd_content_r;
+
+endmodule
